@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Button from "@/components/common/Button";
 
 function GoogleIcon() {
@@ -27,6 +28,7 @@ function GoogleIcon() {
 }
 
 export default function LoginCard() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   const handleGoogleLogin = async () => {
@@ -81,14 +83,24 @@ export default function LoginCard() {
         </div>
 
         {/* Google Sign-in Button */}
-        <Button
-          variant="secondary"
-          onClick={handleGoogleLogin}
-          loading={loading}
-          icon={<GoogleIcon />}
-        >
-          Continue with Google
-        </Button>
+        <div className="flex flex-col gap-4">
+          <Button
+            variant="secondary"
+            onClick={handleGoogleLogin}
+            loading={loading}
+            icon={<GoogleIcon />}
+          >
+            Continue with Google
+          </Button>
+
+          <Button
+            variant="primary"
+            onClick={() => router.push("/signup")}
+            className="w-full bg-emerald-600 hover:bg-emerald-700 hover:shadow-emerald-500/25 text-white"
+          >
+            Continue as Driver
+          </Button>
+        </div>
 
         {/* Terms */}
         <p className="text-center text-xs text-gray-400 mt-6 leading-relaxed">
